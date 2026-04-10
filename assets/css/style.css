@@ -1,0 +1,198 @@
+:root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --primary: #2440b3;
+    --accent: #4e73ff;
+    --text: #222;
+    --muted: #616161;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    min-height: 100vh;
+}
+
+.sidebar {
+    background: var(--primary);
+    color: #fff;
+    padding: 1.2rem;
+}
+
+.sidebar h2 {
+    margin-bottom: 1rem;
+}
+
+.user-name {
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.user-name span {
+    color: #c9d2ff;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.sidebar nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 0.65rem;
+    border-radius: 8px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: var(--accent);
+}
+
+.content {
+    padding: 1.5rem;
+}
+
+h1 {
+    margin-bottom: 1rem;
+}
+
+.grid.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.card h3,
+.card h2 {
+    margin-bottom: 0.5rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 0.7rem;
+    border-bottom: 1px solid #ececec;
+}
+
+th {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.quick-links a {
+    background: #e9eeff;
+    color: var(--primary);
+    text-decoration: none;
+    padding: 0.55rem 0.8rem;
+    border-radius: 8px;
+}
+
+.auth-body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+}
+
+.login-card {
+    background: #fff;
+    width: min(420px, 90vw);
+    border-radius: 12px;
+    padding: 1.4rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.login-card h1 {
+    margin-bottom: 0.4rem;
+    font-size: 1.3rem;
+}
+
+.login-card p {
+    color: var(--muted);
+    margin-bottom: 1rem;
+}
+
+.login-card label {
+    display: block;
+    margin-bottom: 0.3rem;
+    margin-top: 0.6rem;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 0.65rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.login-card button {
+    margin-top: 0.9rem;
+    width: 100%;
+    border: 0;
+    background: var(--primary);
+    color: #fff;
+    padding: 0.7rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.alert.error {
+    background: #ffe1e1;
+    color: #7a1313;
+    padding: 0.65rem;
+    border-radius: 8px;
+    margin-bottom: 0.8rem;
+}
+
+.profile-card p {
+    margin-bottom: 0.45rem;
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+}
